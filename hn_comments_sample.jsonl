@@ -1,0 +1,164 @@
+[
+  {
+    "by": "jcranmer",
+    "id": 40204999,
+    "kids": [
+      40205128,
+      40205189
+    ],
+    "parent": 40195009,
+    "text": "I haven&#x27;t seen discussion of this point yet, but the post completely fails to provide any data to back up its assertion that charset detection heuristics works, because the feedback I&#x27;ve seen from people who actually work with charsets is that it largely <i>doesn&#x27;t</i> (especially if you&#x27;re based on naive one-byte frequency analysis). Okay, sure, it works if you want to distinguish between KOI8-R and Windows-1252, but what about Windows-1252 and Windows-1257?<p>See for example this effort in building a universal charset detector in Gecko: <a href=\"https:&#x2F;&#x2F;bugzilla.mozilla.org&#x2F;show_bug.cgi?id=1551276\" rel=\"nofollow\">https:&#x2F;&#x2F;bugzilla.mozilla.org&#x2F;show_bug.cgi?id=1551276</a>",
+    "time": 1714430652,
+    "type": "comment"
+  },
+  {
+    "deleted": true,
+    "id": 40205234,
+    "parent": 40195009,
+    "time": 1714432028,
+    "type": "comment"
+  },
+  {
+    "by": "Karellen",
+    "id": 40204844,
+    "kids": [
+      40204987,
+      40204889
+    ],
+    "parent": 40195009,
+    "text": "Don&#x27;t worry, I never assume UTF-8.<p>I <i>require</i> UTF-8. If it isn&#x27;t currently UTF-8, it&#x27;s someone else&#x27;s problem to transform it to UTF-8 first. If they haven&#x27;t, and I get non-UTF-8 input, I&#x27;m fine bailing on that with a &quot;malformed input - please correct&quot; error.",
+    "time": 1714429466,
+    "type": "comment"
+  },
+  {
+    "by": "chungy",
+    "id": 40208445,
+    "parent": 40195009,
+    "text": "The article&#x27;s pretty weird for presenting little-endian UTF-16 as normal and barely even mentioning that big-endian is an option (in fact, seems to refer to it as &quot;backwards&quot;), even though big-endian is a much more human readable format.",
+    "time": 1714464972,
+    "type": "comment"
+  },
+  {
+    "by": "pylua",
+    "id": 40206607,
+    "kids": [
+      40206856,
+      40206857,
+      40206913
+    ],
+    "parent": 40195009,
+    "text": "Stupid question: how are the headers passed for http? What encoding describes the encoding ?",
+    "time": 1714443693,
+    "type": "comment"
+  },
+  {
+    "by": "hot_gril",
+    "id": 40206358,
+    "kids": [
+      40206898
+    ],
+    "parent": 40195009,
+    "text": "Java and Javascript both use UTF-16 for internal string representation, even though JSON specifies UTF-8. Windows APIs too. I&#x27;m still not sure why, but it means that one char uses at least 2 bytes even if it&#x27;s in the ASCII range.",
+    "time": 1714440986,
+    "type": "comment"
+  },
+  {
+    "by": "dandigangi",
+    "id": 40204666,
+    "parent": 40195009,
+    "text": "Except I can",
+    "time": 1714428304,
+    "type": "comment"
+  },
+  {
+    "by": "GnarfGnarf",
+    "id": 40211104,
+    "parent": 40195009,
+    "text": "Why would anyone use anything other than UTF-8 in this day and age?<p>Windows took a gamble years ago when the winner was not obvious, we\u2019re stuck with UCS-2, but you can circumvent that with a good string library like QT\u2019s Qstring.",
+    "time": 1714486166,
+    "type": "comment"
+  },
+  {
+    "by": "otikik",
+    "id": 40211967,
+    "parent": 40195009,
+    "text": "However you can check for invalid utf-8 sequences, throw an error with &quot;invalid encoding on byte x, please use valid utf-8&quot; if encountered, and from that point on assume utf-8.",
+    "time": 1714490363,
+    "type": "comment"
+  },
+  {
+    "by": "Dwedit",
+    "id": 40205435,
+    "parent": 40195009,
+    "text": "But you can assume non-UTF-8 upon seeing an invalid UTF-8 byte sequence.  From there, it can be application-specific depending on what encoding you expect to see.<p>(And of course UTF-16 if there&#x27;s a BOM)",
+    "time": 1714433356,
+    "type": "comment"
+  },
+  {
+    "by": "camgunz",
+    "id": 40208665,
+    "kids": [
+      40241040
+    ],
+    "parent": 40195009,
+    "text": "Dear lazyweb: I think I read something about Postel&#x27;s Law being essential to the internet&#x27;s success -- maybe this was also IPv6 related? Does anyone else remember this?",
+    "time": 1714467075,
+    "type": "comment"
+  },
+  {
+    "by": "teliskr",
+    "id": 40210780,
+    "parent": 40195009,
+    "text": "I maintain a system I created in 2004 (crazy right).  Not sure how we lived; but at the time, emojis were not as much of a thing.  This has come to bite me several times.",
+    "time": 1714483778,
+    "type": "comment"
+  },
+  {
+    "by": "ahi",
+    "id": 40206319,
+    "kids": [
+      40206647
+    ],
+    "parent": 40195009,
+    "text": "Why utf-8 when we have MARC-8? <a href=\"https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;MARC-8\" rel=\"nofollow\">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;MARC-8</a>",
+    "time": 1714440638,
+    "type": "comment"
+  },
+  {
+    "by": "tanin",
+    "id": 40208366,
+    "parent": 40195009,
+    "text": "I&#x27;m actually having this issue where users import CSV files that don&#x27;t seem to be valid. DuckDB would throw out an error like: Invalid Closing Quote: found non trimable byte after quote at line 34, Invalid Input Error: Invalid unicode (byte sequence mismatch) detected in value construction, Value with unterminated quote found<p>One example: pgAdmin can export a database table into a CSV... but the CSV isn&#x27;t valid for DuckDB to consume. Because, for some odd reason, pgAdmin uses a single quote to escape a double quote.<p>This blog is pretty timely. Thank you for writing it!",
+    "time": 1714464063,
+    "type": "comment"
+  },
+  {
+    "by": "AzzyHN",
+    "id": 40206513,
+    "kids": [
+      40206590,
+      40206865,
+      40206532
+    ],
+    "parent": 40195009,
+    "text": "I&#x27;m not a programmer, but how hard is it to write something that just checks what encoding the file uses. Or at least does its best to guess?",
+    "time": 1714442730,
+    "type": "comment"
+  },
+  {
+    "by": "Havoc",
+    "id": 40205706,
+    "parent": 40195009,
+    "text": "You underestimate my willingness to happy path code...",
+    "time": 1714435151,
+    "type": "comment"
+  },
+  {
+    "by": "missblit",
+    "id": 40206704,
+    "parent": 40195009,
+    "text": "Encodings I have used or been exposed to in my career: ASCII, Latin1, Windows-1252, UTF-8, UTF-16, UTF-32, GBK, Zawgyi, Shift-JIS",
+    "time": 1714444760,
+    "type": "comment"
+  }
+]
